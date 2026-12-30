@@ -1,0 +1,23 @@
+stages:
+  data_generation:
+    cmd: python data/make_dataset.py
+    deps:
+      - data/make_dataset.py
+    outs:
+      - data/inventory.db
+  feature_engineering:
+    cmd: python src/features.py
+    deps:
+      - src/database.py
+      - src/features.py
+      - data/inventory.db
+    outs:
+      - data/features.csv
+  training:
+    cmd: python src/train.py
+    deps:
+      - src/features.py
+      - src/train.py
+      - data/features.csv
+    outs:
+      - models/model.pkl
